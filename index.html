@@ -1,189 +1,395 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Calculadora Tributária RW - Tese Sistema S</title>
-    <!-- Fontes oficiais da RW -->
-    <link href="https://fonts.googleapis.com/css2?family=Georgia&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Sistema S | RW RomaWise</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Georgia&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
     <style>
-        body { 
-            font-family: 'Montserrat', sans-serif; 
-            margin: 20px; 
-            background-color: #f7f9fa; 
-            color: #113844; /* Teal RW */
+        :root {
+            --primary-teal: #113844;
+            --secondary-teal: #1a4d5c;
+            --accent-gold: #B09249;
+            --gold-hover: #967a3f;
+            --bg-color: #f7f9fa;
+            --card-bg: #ffffff;
+            --text-dark: #2c3e50;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
         }
-        .container { 
-            max-width: 950px; 
-            margin: auto; 
-            background: white; 
-            padding: 30px; 
-            border-radius: 4px; 
-            box-shadow: 0 4px 15px rgba(17, 56, 68, 0.1); 
-            border-top: 5px solid #B09249; /* Dourado RW */
-        }
-        h2 { 
-            font-family: 'Georgia', serif; 
-            color: #113844; 
-            text-align: center; 
-            margin-bottom: 5px;
-        }
-        h4 {
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
             font-family: 'Montserrat', sans-serif;
-            color: #B09249;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 680px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Header e Branding */
+        .header-card {
+            background-color: var(--primary-teal);
+            color: #ffffff;
+            border-radius: 16px 16px 0 0;
+            padding: 35px 25px;
             text-align: center;
-            margin-top: 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+            border-bottom: 3px solid var(--accent-gold);
+        }
+
+        .logo-area {
+            margin-bottom: 15px;
+        }
+
+        /* Substitua o src abaixo pela URL da imagem do seu logo se tiver */
+        .logo-img {
+            max-height: 50px;
+            width: auto;
+        }
+
+        .logo-placeholder {
+            font-family: 'Georgia', serif;
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+        }
+
+        .header-card h1 {
+            font-family: 'Georgia', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-top: 5px;
+            color: #ffffff;
+        }
+
+        .header-card p.subtitle {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            margin-top: 6px;
+            font-weight: 300;
+        }
+
+        /* Card de Introdução Jurídica */
+        .intro-card {
+            background-color: #ffffff;
+            padding: 20px 25px;
+            border-left: 4px solid var(--accent-gold);
+            border-right: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .intro-card strong {
+            color: var(--primary-teal);
+        }
+
+        /* Form Card */
+        .main-card {
+            background-color: var(--card-bg);
+            padding: 30px 25px;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-light);
+            border-top: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-teal);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper span.prefix {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            font-size: 1rem;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            background-color: #f8fafc;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(176, 146, 73, 0.15);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Botão */
+        .btn-calc {
+            width: 100%;
+            background-color: var(--accent-gold);
+            color: #ffffff;
+            border: none;
+            padding: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-calc:hover {
+            background-color: var(--gold-hover);
+        }
+
+        /* Resultados */
+        .results-container {
+            margin-top: 25px;
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-box {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 12px;
+        }
+
+        .result-box.highlight {
+            background-color: rgba(176, 146, 73, 0.08);
+            border: 1px solid var(--accent-gold);
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
             font-weight: 600;
         }
-        .form-group { 
-            display: flex; 
-            flex-wrap: wrap; 
-            gap: 15px; 
-            margin-bottom: 25px; 
-            background: #fdfdfd;
-            padding: 15px;
-            border: 1px solid #e1e5e8;
-            border-radius: 4px;
+
+        .result-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-teal);
+            margin-top: 4px;
         }
-        .input-box { display: flex; flex-direction: column; flex: 1; min-width: 130px; }
-        label { font-size: 11px; font-weight: 600; margin-bottom: 5px; color: #113844; text-transform: uppercase; letter-spacing: 0.5px; }
-        input { padding: 10px; border: 1px solid #ccc; border-radius: 2px; font-family: 'Montserrat', sans-serif; }
-        input:focus { outline: none; border-color: #B09249; }
-        button { 
-            padding: 12px 20px; 
-            background-color: #113844; /* Teal RW */
-            color: white; 
-            border: none; 
-            border-radius: 2px; 
-            cursor: pointer; 
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 600; 
-            margin-top: 10px; 
-            transition: 0.3s;
+
+        .result-box.highlight .result-value {
+            color: var(--accent-gold);
+            font-size: 1.6rem;
         }
-        button:hover { background-color: #0b252d; }
-        table { width: 100%; border-collapse: collapse; margin-top: 25px; font-size: 13px; }
-        th, td { padding: 12px; border: 1px solid #e1e5e8; text-align: center; }
-        th { background-color: #113844; color: white; font-weight: 600; }
-        tr:nth-child(even) { background-color: #fcfcfc; }
-        .totals { 
-            margin-top: 25px; 
-            padding: 20px; 
-            background-color: #113844; 
-            color: white;
-            border-radius: 4px; 
-            font-size: 18px; 
-            text-align: right; 
-            border-left: 5px solid #B09249;
+
+        .disclaimer {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.4;
         }
-        .highlight { color: #B09249; font-weight: bold; }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>ROMAWISE GESTÃO TRIBUTÁRIA</h2>
-    <h4>Calculadora - Tese Sistema S (Limite 20 SM)</h4>
-    
-    <div class="form-group">
-        <div class="input-box">
-            <label>Mês/Ano</label>
-            <input type="text" id="mes" placeholder="Ex: 01/2023">
+    <!-- Cabeçalho Institucional -->
+    <div class="header-card">
+        <div class="logo-area">
+            <!-- Caso tenha o link da imagem da logo, descomente a linha abaixo e insira o link -->
+            <!-- <img src="URL_DA_SUA_LOGO.png" alt="RW RomaWise" class="logo-img"> -->
+            <div class="logo-placeholder">ROMAWISE</div>
         </div>
-        <div class="input-box">
-            <label>Folha Bruta (R$)</label>
-            <input type="number" id="folha" placeholder="500000">
-        </div>
-        <div class="input-box">
-            <label>Salário Mínimo (R$)</label>
-            <input type="number" id="sm" placeholder="1302">
-        </div>
-        <div class="input-box">
-            <label>Alíquota Terceiros (%)</label>
-            <input type="number" id="aliquota" placeholder="5.8" step="0.1">
-        </div>
-        <div class="input-box">
-            <label>Juros Selic (%)</label>
-            <input type="number" id="selic" placeholder="12.5" step="0.1">
-        </div>
+        <h1>Calculadora do Teto - Sistema S</h1>
+        <p class="subtitle">Limitação do Teto de 20 Salários Mínimos (Contribuições de Terceiros)</p>
     </div>
-    
-    <button onclick="adicionarCompetencia()">INCLUIR COMPETÊNCIA</button>
 
-    <table id="tabela-resultados">
-        <thead>
-            <tr>
-                <th>Mês/Ano</th>
-                <th>Folha Bruta</th>
-                <th>Teto (20 SM)</th>
-                <th>Pago (Original)</th>
-                <th>Devido (Teto)</th>
-                <th>Indébito Nominal</th>
-                <th>Valor Atualizado</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- Linhas inseridas aparecem aqui -->
-        </tbody>
-    </table>
+    <!-- Introdução / Contexto Legal -->
+    <div class="intro-card">
+        <strong>Análise Estratégica:</strong> Esta ferramenta estima a economia tributária acumulada a partir da aplicação do limite de 20 salários mínimos sobre a base de cálculo do Sistema S (Sesi, Senai, Sesc, Senac, Sebrae, Incra, etc.), ideal para auditorias históricas e suporte em teses judiciais.
+    </div>
 
-    <div class="totals">
-        Total Indébito Nominal: <span id="total-nominal" style="font-weight: 400;">R$ 0,00</span><br>
-        <span class="highlight">Total Atualizado (com Selic): <span id="total-atualizado">R$ 0,00</span></span>
+    <!-- Formulário -->
+    <div class="main-card">
+        <form id="calcForm">
+            <div class="form-group">
+                <label for="folha">Folha de Pagamento Mensal</label>
+                <div class="input-wrapper">
+                    <span class="prefix">R$</span>
+                    <input type="text" id="folha" class="form-control" placeholder="0,00" required>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="aliquota">Alíquota Terceiros (%)</label>
+                    <div class="input-wrapper">
+                        <span class="prefix">%</span>
+                        <input type="number" id="aliquota" class="form-control" value="5.8" step="0.1" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="meses">Período (Meses)</label>
+                    <div class="input-wrapper">
+                        <span class="prefix">M</span>
+                        <input type="number" id="meses" class="form-control" value="60" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="salarioMinimo">Salário Mínimo Vigente</label>
+                <div class="input-wrapper">
+                    <span class="prefix">R$</span>
+                    <input type="text" id="salarioMinimo" class="form-control" value="1.412,00" required>
+                </div>
+            </div>
+
+            <button type="button" class="btn-calc" onclick="calcular()">Simular Economia</button>
+        </form>
+
+        <!-- Resultados -->
+        <div id="resultados" class="results-container">
+            <div class="result-box">
+                <div class="result-label">Recolhimento Estimado Atual (Sem Teto)</div>
+                <div class="result-value" id="resAtual">R$ 0,00</div>
+            </div>
+
+            <div class="result-box">
+                <div class="result-label">Recolhimento Devido (Com Teto de 20 SM)</div>
+                <div class="result-value" id="resDevido">R$ 0,00</div>
+            </div>
+
+            <div class="result-box highlight">
+                <div class="result-label">Economia / Restituição Estimada</div>
+                <div class="result-value" id="resEconomia">R$ 0,00</div>
+            </div>
+
+            <p class="disclaimer">
+                * Os valores calculados são estimativas baseadas na média informada e possuem caráter meramente ilustrativo para análise de viabilidade técnica.
+            </p>
+        </div>
     </div>
 </div>
 
 <script>
-    let totalNominal = 0;
-    let totalAtualizado = 0;
-
-    function formatarMoeda(valor) {
-        return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    // Formatação de Moeda
+    function formatarMoeda(v) {
+        return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
-    function adicionarCompetencia() {
-        const mes = document.getElementById('mes').value;
-        const folha = parseFloat(document.getElementById('folha').value);
-        const sm = parseFloat(document.getElementById('sm').value);
-        const aliquota = parseFloat(document.getElementById('aliquota').value) / 100;
-        const selic = parseFloat(document.getElementById('selic').value) / 100;
+    // Input Mask simples para moeda
+    document.getElementById('folha').addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        value = (value / 100).toFixed(2) + '';
+        value = value.replace(".", ",");
+        value = value.replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
+        e.target.value = value == "NaN" ? "" : value;
+    });
 
-        if (!mes || isNaN(folha) || isNaN(sm) || isNaN(aliquota)) {
-            alert("Por favor, preencha todos os campos corretamente.");
+    function parseValor(valorStr) {
+        if(!valorStr) return 0;
+        return parseFloat(valorStr.replace(/\./g, '').replace(',', '.')) || 0;
+    }
+
+    function calcular() {
+        const folha = parseValor(document.getElementById('folha').value);
+        const aliquota = parseFloat(document.getElementById('aliquota').value) / 100;
+        const meses = parseInt(document.getElementById('meses').value);
+        const sm = parseValor(document.getElementById('salarioMinimo').value);
+
+        if (folha <= 0) {
+            alert('Por favor, informe um valor válido para a Folha de Pagamento.');
             return;
         }
 
-        const teto = sm * 20;
-        const baseLimitada = Math.min(folha, teto);
-        const pagoOriginal = folha * aliquota;
-        const devidoTese = baseLimitada * aliquota;
-        
-        const indebitoNominal = Math.max(0, pagoOriginal - devidoTese);
-        const valorAtualizado = indebitoNominal * (1 + selic);
+        // Teto de 20 Salários Mínimos
+        const tetoBase = sm * 20;
 
-        totalNominal += indebitoNominal;
-        totalAtualizado += valorAtualizado;
+        // Cálculo Mensal Sem Teto
+        const impostoMensalAtual = folha * aliquota;
 
-        const tbody = document.querySelector("#tabela-resultados tbody");
-        const row = document.createElement("tr");
+        // Cálculo Mensal Com Teto (Se a folha for maior que o teto, limita ao teto)
+        const baseCalculoComTeto = Math.min(folha, tetoBase);
+        const impostoMensalDevido = baseCalculoComTeto * aliquota;
 
-        row.innerHTML = `
-            <td>${mes}</td>
-            <td>${formatarMoeda(folha)}</td>
-            <td>${formatarMoeda(teto)}</td>
-            <td>${formatarMoeda(pagoOriginal)}</td>
-            <td>${formatarMoeda(devidoTese)}</td>
-            <td style="color: #113844; font-weight: 600;">${formatarMoeda(indebitoNominal)}</td>
-            <td style="color: #B09249; font-weight: bold;">${formatarMoeda(valorAtualizado)}</td>
-        `;
+        // Diferença
+        const economiaMensal = impostoMensalAtual - impostoMensalDevido;
 
-        tbody.appendChild(row);
+        // Totais acumulados no período
+        const totalAtual = impostoMensalAtual * meses;
+        const totalDevido = impostoMensalDevido * meses;
+        const totalEconomia = economiaMensal * meses;
 
-        document.getElementById('total-nominal').innerText = formatarMoeda(totalNominal);
-        document.getElementById('total-atualizado').innerText = formatarMoeda(totalAtualizado);
-        
-        document.getElementById('mes').value = '';
+        // Exibir Resultados
+        document.getElementById('resAtual').innerText = formatarMoeda(totalAtual);
+        document.getElementById('resDevido').innerText = formatarMoeda(totalDevido);
+        document.getElementById('resEconomia').innerText = formatarMoeda(totalEconomia);
+
+        document.getElementById('resultados').style.display = 'block';
     }
 </script>
 
 </body>
 </html>
+
